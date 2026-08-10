@@ -1,4 +1,5 @@
 const Usuario = require('../models/usuario');
+const Proyecto = require('../models/proyecto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const resolvers = {
@@ -44,6 +45,23 @@ const resolvers = {
                 token,
                 usuario: {id: existeUsuario.id, nombre: existeUsuario.nombre, email: existeUsuario.email}
             };
+        },
+        nuevoProyecto: async (_, {input}) => {
+            const proyecto = new Proyecto(input);
+            await proyecto.save();
+            return proyecto;
+        },
+        actualizarProyecto: async (_, {id, input}) => {
+            const proyecto = await Proyecto.findById(id);
+            if(!proyecto){
+                throw new Error('Proyecto no encontrado');
+            }
+            const proyectoActualizado = await Proyecto.findOneAndUpdate(
+                {_id: id},
+                input,
+                {new: true}
+            );
+            return proyectoActualizado;
         }
     }
 }

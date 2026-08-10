@@ -16,6 +16,11 @@ const typeDefs = gql`
     email: String
   }
 
+  type Proyecto{
+    id: ID
+    nombre: String
+  }
+
   type Token{
     token: String
     usuario: Usuario
@@ -30,6 +35,8 @@ const typeDefs = gql`
   type Mutation{
     crearUsuario(input: UsuarioInput): String
     autenticarUsuario(input: AutenticarInput): Token
+    nuevoProyecto(input: ProyectoInput): Proyecto
+    actualizarProyecto(id: ID!, input: ProyectoInput): Proyecto
   }
 
   input UsuarioInput{
@@ -42,6 +49,10 @@ const typeDefs = gql`
   input AutenticarInput{
     email: String!
     password: String!
+  }
+
+  input ProyectoInput{
+    nombre: String!
   }
 `;
 module.exports = typeDefs;
